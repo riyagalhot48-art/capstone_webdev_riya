@@ -4,14 +4,14 @@ Home cooks manage tiffin customers, plans, paused days and daily delivery lists 
 
 **Stack:** Express, Mongoose, dotenv, bcrypt, jsonwebtoken (backend) · React, react-router-dom, Fetch API, Context API (frontend)
 
-## Quick start on Windows (local MongoDB)
+## Quick start on Windows (MongoDB Atlas)
 
-1. Install **MongoDB Community Server** once: https://www.mongodb.com/try/download/community
-   (choose *Complete* and keep **Install MongoDB as a Service** ticked, so it starts with Windows).
-2. Unzip this project and double-click **setup.bat** (installs packages and creates the admin account).
-3. Double-click **start.bat**. The site opens at http://localhost:5173.
+1. In `backend\.env`, set `MONGO_URI` to your Atlas connection string. Replace `<db_password>` with the password for the Atlas database user. If it contains URI-reserved characters, URL-encode them.
+2. In Atlas, allow this machine's IP address in Network Access.
+3. Unzip this project and double-click **setup.bat** (installs packages and creates the admin account). If `backend\.env` does not exist, setup copies `backend\.env.example`; edit it with your password before setup reaches admin creation.
+4. Double-click **start.bat**. The site opens at http://localhost:5173.
 
-Admin login: `admin@tiffinbox.com` / `admin123`. `backend/.env` already points to `mongodb://127.0.0.1:27017/tiffinbox`.
+Admin login: `admin@tiffinbox.com` / `admin123`. The database name is `tiffinbox`.
 
 Manual way: `cd backend && npm install && npm run seed && npm run dev`, then in a second terminal `cd frontend && npm install && npm run dev`.
 
@@ -19,12 +19,12 @@ Manual way: `cd backend && npm install && npm run seed && npm run dev`, then in 
 
 ## Run it (manual, any OS)
 
-Needs Node 18+ and MongoDB running locally (or an Atlas URI).
+Needs Node 18+ and a reachable MongoDB instance. For Atlas, configure `MONGO_URI` in `backend/.env` as described above.
 
 ```bash
 # 1. backend
 cd backend
-cp .env.example .env        # edit the two JWT secrets
+cp .env.example .env        # replace <db_password> and set secure JWT secrets
 npm install
 npm run seed                # creates admin: admin@tiffinbox.com / admin123
 npm run dev                 # http://localhost:5000
